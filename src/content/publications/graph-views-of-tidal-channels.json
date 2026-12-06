@@ -1,0 +1,17 @@
+{
+  "title": "Graph views of tidal channel networks",
+  "authors": [
+    "Wren Halloway",
+    "Priya Anand-Beck"
+  ],
+  "year": 2021,
+  "venue": "Proceedings of the Fictional Workshop on Environmental Sensing",
+  "type": "conference",
+  "tags": [
+    "modelling",
+    "sensing"
+  ],
+  "abstract": "Representing tidal creeks as a directed graph exposes bottlenecks that map views hide. We extract networks from aerial imagery and compare flow proxies.",
+  "doi": "10.0000/fwes.2021.12",
+  "pages": "19-26"
+}

@@ -1,0 +1,35 @@
+{
+  "name": "research-site-astro",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "lint:all": "npm run check && npm test && npm run build",
+    "screenshots": "node scripts/screenshots.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.12"
+  },
+  "devDependencies": {
+    "chrome-launcher": "^1.2.3",
+    "gray-matter": "^4.0.3",
+    "lighthouse": "^13.7.0",
+    "playwright-core": "^1.65.2"
+  }
+}

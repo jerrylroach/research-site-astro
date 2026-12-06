@@ -1,0 +1,28 @@
+---
+title: Why I keep my models small
+description: A model you can read in an afternoon is a model you can argue with, and arguing is where the science happens.
+pubDate: 2025-09-18
+tags: [modelling, methods]
+---
+import Callout from '../../components/Callout.astro';
+
+Every model I have regretted was too big to question. Every one I have trusted fit on a few pages.
+
+## The afternoon test
+
+Can a colleague read the whole model, in one sitting, and tell me which line they disagree with? If not, the model is a black box with my name on it.
+
+<Callout title="A working rule">
+  If I cannot explain a parameter to a harbour master, it does not belong in the first version.
+</Callout>
+
+## What I give up
+
+Small models miss things. They also fail loudly, and that is the property I care about most.
+
+| Model size | Readable | Fails loudly | Fits the data best |
+| --- | --- | --- | --- |
+| Small | Yes | Yes | Sometimes |
+| Large | No | Rarely | Usually |
+
+I take the first row and accept the cost.

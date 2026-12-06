@@ -1,0 +1,101 @@
+---
+import Base from '../../layouts/Base.astro';
+import PublicationItem from '../../components/PublicationItem.astro';
+import { getPublications } from '../../lib/content';
+import { href } from '../../lib/url';
+
+const pubs = await getPublications();
+const years = [...new Set(pubs.map((p) => p.data.year))].sort((a, b) => b - a);
+const tags = [...new Set(pubs.flatMap((p) => p.data.tags))].sort();
+---
+
+<Base title="Publications" description="Papers, chapters, reports and preprints, filterable by year and tag, each with a BibTeX download.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow"><b>§</b>Publications</p>
+      <h1>Papers, chapters and reports.</h1>
+      <p class="lede">
+        {pubs.length} entries. Filter by year or tag; every entry has a BibTeX file, or take{' '}
+        <a href={href('/bibtex/all.bib')} download>all of them at once</a>.
+      </p>
+    </header>
+
+    <form class="filters" id="filters" hidden aria-label="Filter publications" onsubmit="return false">
+      <div class="filter-row">
+        <label for="year-select">Year</label>
+        <select id="year-select">
+          <option value="">All years</option>
+          {years.map((y) => <option value={y}>{y}</option>)}
+        </select>
+      </div>
+      <fieldset class="filter-row">
+        <legend>Tags</legend>
+        {tags.map((t) => <button type="button" class="chip" data-tag={t} aria-pressed="false">{t}</button>)}
+        <button type="button" class="chip" id="reset" hidden>Clear filters</button>
+      </fieldset>
+    </form>
+
+    <p class="result-count" id="count" role="status" aria-live="polite">Showing all {pubs.length} publications.</p>
+    <ol class="ledger" id="pub-list">
+      {pubs.map((entry) => <PublicationItem entry={entry} full level="h2" />)}
+    </ol>
+    <p class="empty" id="empty" hidden>No publications match those filters.</p>
+  </div>
+</Base>
+
+<script>
+  // Progressive enhancement: without JS the full list is shown and the filter form stays hidden.
+  const form = document.getElementById('filters') as HTMLFormElement;
+  const select = document.getElementById('year-select') as HTMLSelectElement;
+  const chips = [...document.querySelectorAll<HTMLButtonElement>('.chip[data-tag]')];
+  const reset = document.getElementById('reset') as HTMLButtonElement;
+  const items = [...document.querySelectorAll<HTMLLIElement>('#pub-list > li')];
+  const count = document.getElementById('count') as HTMLElement;
+  const empty = document.getElementById('empty') as HTMLElement;
+  const params = new URLSearchParams(location.search);
+
+  const selected = new Set(params.get('tags')?.split(',').filter(Boolean) ?? []);
+  select.value = params.get('year') ?? '';
+  if (select.value !== (params.get('year') ?? '')) select.value = '';
+
+  function apply(updateUrl: boolean) {
+    const year = select.value;
+    let shown = 0;
+    for (const li of items) {
+      const tags = (li.dataset.tags ?? '').split(' ');
+      const ok = (!year || li.dataset.year === year) && [...selected].every((t) => tags.includes(t));
+      li.hidden = !ok;
+      if (ok) shown++;
+    }
+    for (const c of chips) c.setAttribute('aria-pressed', String(selected.has(c.dataset.tag!)));
+    reset.hidden = !year && selected.size === 0;
+    empty.hidden = shown > 0;
+    const filtered = year || selected.size > 0;
+    count.textContent = filtered
+      ? `Showing ${shown} of ${items.length} publications.`
+      : `Showing all ${items.length} publications.`;
+    if (updateUrl) {
+      const q = new URLSearchParams();
+      if (year) q.set('year', year);
+      if (selected.size) q.set('tags', [...selected].join(','));
+      history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
+    }
+  }
+
+  select.addEventListener('change', () => apply(true));
+  for (const c of chips)
+    c.addEventListener('click', () => {
+      const t = c.dataset.tag!;
+      selected.has(t) ? selected.delete(t) : selected.add(t);
+      apply(true);
+    });
+  reset.addEventListener('click', () => {
+    selected.clear();
+    select.value = '';
+    apply(true);
+    select.focus();
+  });
+
+  form.hidden = false;
+  apply(false);
+</script>

@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import { site } from '../site';
+import { href } from '../lib/url';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: 'website' | 'article';
+}
+const { title, description = site.description, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | ${site.title}` : `${site.title} | ${site.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const pathname = Astro.url.pathname.replace(/\/$/, '');
+const isCurrent = (p: string) => pathname.startsWith(href(p).replace(/\/$/, ''));
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.title}: notes`} href={href('/rss.xml')} />
+    <link rel="sitemap" href={href('/sitemap-index.xml')} />
+    <script is:inline>
+      // Apply saved theme before first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="notice" role="note">
+      Demo template: every name, paper and project on this site is fictional placeholder content.
+    </div>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={href('/')}>
+          {site.title}
+          <span>{site.role}</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <ul>
+            {
+              site.nav.map((item) => (
+                <li>
+                  <a href={href(item.path)} aria-current={isCurrent(item.path) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <ThemeToggle />
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>&copy; {year} {site.author} (fictional). Released under the MIT license.</p>
+        <ul>
+          <li><a href={href('/rss.xml')}>RSS</a></li>
+          <li><a href={href('/bibtex/all.bib')} download>All BibTeX</a></li>
+          <li><a href={href('/sitemap-index.xml')}>Sitemap</a></li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

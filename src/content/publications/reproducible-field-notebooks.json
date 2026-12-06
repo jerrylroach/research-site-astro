@@ -1,0 +1,16 @@
+{
+  "title": "Reproducible field notebooks: a lightweight protocol",
+  "authors": [
+    "Wren Halloway",
+    "Ines Okonkwo-Reyes"
+  ],
+  "year": 2023,
+  "venue": "Preprint server (placeholder)",
+  "type": "preprint",
+  "tags": [
+    "open-data",
+    "methods"
+  ],
+  "abstract": "We describe a plain-text protocol for field notebooks that makes datasets, calibration steps and decisions traceable without specialised tooling.",
+  "doi": "10.0000/pp.2023.9001"
+}

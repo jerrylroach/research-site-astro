@@ -1,0 +1,17 @@
+{
+  "title": "A Bayesian sediment budget for a microtidal estuary",
+  "authors": [
+    "Teodor Marsh-Lindqvist",
+    "Wren Halloway"
+  ],
+  "year": 2023,
+  "venue": "Journal of Placeholder Coastal Studies",
+  "type": "journal",
+  "tags": [
+    "salt-marsh",
+    "modelling"
+  ],
+  "abstract": "A hierarchical model of sediment supply and loss that propagates measurement uncertainty into the budget, applied to a fictional estuary with sparse gauges.",
+  "doi": "10.0000/jpcs.2023.0077",
+  "pages": "9(1):1-26"
+}

@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getProjects } from '../../lib/content';
+import { href } from '../../lib/url';
+
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="Ongoing and completed research projects.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow"><b>§</b>Projects</p>
+      <h1>Things I am building and have built.</h1>
+    </header>
+    <ul class="cards">
+      {
+        projects.map((p) => (
+          <li>
+            <div class="card">
+              <span class="status" data-status={p.data.status}>
+                {p.data.status} &middot; {p.data.startYear}{p.data.endYear ? `–${p.data.endYear}` : '–'}
+              </span>
+              <h2 style="font-size: var(--step-1)"><a href={href(`/projects/${p.id}/`)}>{p.data.title}</a></h2>
+              <p>{p.data.summary}</p>
+              <ul class="tags">{p.data.tags.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { href } from '../lib/url';
+import { site } from '../site';
+
+interface Props {
+  entry: CollectionEntry<'publications'>;
+  full?: boolean;
+  level?: 'h2' | 'h3';
+}
+const { entry, full = false, level: Heading = 'h3' } = Astro.props;
+const p = entry.data;
+const typeLabel = p.type.replace('-', ' ');
+---
+
+<li data-year={p.year} data-tags={p.tags.join(' ')}>
+  <span class="when">{p.year}</span>
+  <article aria-labelledby={`pub-${entry.id}`}>
+    <Heading id={`pub-${entry.id}`}>{p.title}</Heading>
+    <p class="meta authors">
+      {
+        p.authors.map((a, i) => (
+          <>
+            {a.includes(site.authorMatch) ? <strong>{a}</strong> : a}
+            {i < p.authors.length - 1 ? ', ' : ''}
+          </>
+        ))
+      }
+    </p>
+    <p class="meta"><em>{p.venue}</em> &middot; {typeLabel}{p.pages ? ` · ${p.pages}` : ''}</p>
+    <ul class="tags" aria-label="Tags">
+      {p.tags.map((t) => <li>{t}</li>)}
+    </ul>
+    {
+      full && (
+        <>
+          <details class="abstract">
+            <summary>Abstract<span class="visually-hidden"> for {p.title}</span></summary>
+            <p>{p.abstract}</p>
+          </details>
+          <div class="pub-actions">
+            <a class="btn btn--ghost btn--small" href={href(`/bibtex/${entry.id}.bib`)} download>
+              BibTeX<span class="visually-hidden"> for {p.title}</span>
+            </a>
+            {p.doi && (
+              <a class="meta" href={`https://doi.org/${p.doi}`} rel="noopener">
+                DOI {p.doi}
+              </a>
+            )}
+          </div>
+        </>
+      )
+    }
+  </article>
+</li>

@@ -1,0 +1,19 @@
+---
+// Decorative contour: three phase-shifted sine strokes, generated at build time.
+const W = 1200;
+const paths = [0, 1, 2].map((i) => {
+  const amp = 14 - i * 3;
+  const phase = i * 1.3;
+  const y0 = 30 + i * 22;
+  const pts: string[] = [];
+  for (let x = 0; x <= W; x += 30) {
+    const y = y0 + Math.sin(x / 95 + phase) * amp + Math.sin(x / 41 + phase * 2) * (amp / 3);
+    pts.push(`${x === 0 ? 'M' : 'L'}${x} ${y.toFixed(1)}`);
+  }
+  return pts.join(' ');
+});
+---
+
+<svg class="tideline" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  {paths.map((d, i) => <path d={d} fill="none" stroke="currentColor" stroke-width={2 - i * 0.5} />)}
+</svg>

@@ -1,0 +1,17 @@
+{
+  "title": "Sensor drift in low-cost field networks and what to do about it",
+  "authors": [
+    "Ines Okonkwo-Reyes",
+    "Wren Halloway"
+  ],
+  "year": 2025,
+  "venue": "Proceedings of the Fictional Workshop on Environmental Sensing",
+  "type": "conference",
+  "tags": [
+    "sensing",
+    "open-data"
+  ],
+  "abstract": "Cheap water-level sensors drift. We quantify the drift across a two-year deployment and give a calibration routine that needs no reference station.",
+  "doi": "10.0000/fwes.2025.31",
+  "pages": "77-84"
+}

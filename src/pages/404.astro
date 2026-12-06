@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+---
+
+<Base title="Page not found">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow"><b>404</b>Not found</p>
+      <h1>The tide has taken this page.</h1>
+      <p class="lede"><a href={href('/')}>Return home</a> or try the <a href={href('/publications/')}>publications</a>.</p>
+    </header>
+  </div>
+</Base>

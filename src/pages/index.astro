@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Tideline from '../components/Tideline.astro';
+import PublicationItem from '../components/PublicationItem.astro';
+import { getPublications, getPosts, getProjects } from '../lib/content';
+import { href } from '../lib/url';
+import { site } from '../site';
+
+const featured = (await getPublications()).filter((p) => p.data.featured).slice(0, 3);
+const posts = (await getPosts()).slice(0, 3);
+const projects = (await getProjects()).filter((p) => p.data.featured);
+---
+
+<Base>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="eyebrow"><b>§</b>{site.location}</p>
+      <h1 id="hero-title">Where the land <em>negotiates</em> with the sea.</h1>
+      <p class="lede">
+        I am {site.author}, an independent researcher studying how salt marshes, tides and the people beside them
+        settle the shoreline, one small model at a time.
+      </p>
+      <div class="btn-row">
+        <a class="btn" href={href('/publications/')}>Read the publications</a>
+        <a class="btn btn--ghost" href={href('/about/')}>About my work</a>
+      </div>
+    </div>
+    <Tideline />
+  </section>
+
+  <section class="section" aria-labelledby="sel-pubs">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><b>01</b>Selected work</p>
+          <h2 id="sel-pubs">Publications</h2>
+        </div>
+        <a class="more" href={href('/publications/')}>All publications</a>
+      </div>
+      <ol class="ledger">
+        {featured.map((entry) => <PublicationItem entry={entry} />)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="proj">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><b>02</b>In progress</p>
+          <h2 id="proj">Projects</h2>
+        </div>
+        <a class="more" href={href('/projects/')}>All projects</a>
+      </div>
+      <ul class="cards">
+        {
+          projects.map((p) => (
+            <li>
+              <div class="card">
+                <span class="status" data-status={p.data.status}>{p.data.status}</span>
+                <h3><a href={href(`/projects/${p.id}/`)}>{p.data.title}</a></h3>
+                <p>{p.data.summary}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="notes">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow"><b>03</b>Field notes</p>
+          <h2 id="notes">Recent notes</h2>
+        </div>
+        <a class="more" href={href('/blog/')}>All notes</a>
+      </div>
+      <ol class="ledger">
+        {
+          posts.map((post) => (
+            <li>
+              <time class="when" datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.getUTCFullYear()}</time>
+              <div>
+                <h3><a href={href(`/blog/${post.id}/`)}>{post.data.title}</a></h3>
+                <p>{post.data.description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>

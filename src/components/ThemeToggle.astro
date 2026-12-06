@@ -1,0 +1,28 @@
+<button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">
+  <span aria-hidden="true" id="theme-toggle-label">Theme</span>
+  <span class="visually-hidden">Dark mode</span>
+</button>
+
+<script>
+  const btn = document.getElementById('theme-toggle') as HTMLButtonElement;
+  const label = document.getElementById('theme-toggle-label') as HTMLElement;
+  const root = document.documentElement;
+  const dark = () =>
+    root.dataset.theme === 'dark' ||
+    (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+  const sync = () => {
+    const d = dark();
+    btn.setAttribute('aria-pressed', String(d));
+    label.textContent = d ? 'Dark' : 'Light';
+  };
+  btn.addEventListener('click', () => {
+    const next = dark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+    sync();
+  });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', sync);
+  sync();
+</script>

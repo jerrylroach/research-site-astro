@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+---
+
+<Base title="Contact" description="How to reach the fictional researcher Wren Halloway.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow"><b>§</b>Contact</p>
+      <h1>Write to me.</h1>
+      <p class="lede">Collaboration, data questions and corrections are all welcome. I usually reply within a week.</p>
+    </header>
+    <div class="content prose">
+      <p>
+        Email is the best route: <a href={`mailto:${site.email}`}>{site.email}</a>.
+        (This address is a reserved <code>.example</code> placeholder and will not deliver.)
+      </p>
+      <h2>Useful to include</h2>
+      <ul>
+        <li>The dataset, paper or model you are asking about.</li>
+        <li>What you expected, and what you saw instead.</li>
+        <li>Whether I may quote your message, with credit.</li>
+      </ul>
+      <h2>Elsewhere</h2>
+      <ul>
+        {site.elsewhere.map((e) => <li><a href={e.url} rel="noopener">{e.label}</a></li>)}
+      </ul>
+      <p>
+        This template has no form on purpose: a form needs a server, and a plain link works everywhere, including for
+        screen-reader and keyboard users.
+      </p>
+    </div>
+  </div>
+</Base>

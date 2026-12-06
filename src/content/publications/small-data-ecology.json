@@ -1,0 +1,17 @@
+{
+  "title": "Small data, careful inference: a practitioner's chapter",
+  "authors": [
+    "Wren Halloway",
+    "Priya Anand-Beck"
+  ],
+  "year": 2024,
+  "venue": "Handbook of Small-Data Methods (Fictional Press)",
+  "type": "book-chapter",
+  "tags": [
+    "methods",
+    "modelling"
+  ],
+  "abstract": "A practical walk through inference when you have forty observations and a lot of prior knowledge, with worked examples drawn from marsh monitoring.",
+  "doi": "10.0000/hsdm.2024.ch7",
+  "pages": "131-160"
+}

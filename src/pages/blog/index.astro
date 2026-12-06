@@ -1,0 +1,31 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPosts, fmtDate } from '../../lib/content';
+import { href } from '../../lib/url';
+
+const posts = await getPosts();
+---
+
+<Base title="Notes" description="Short essays and field notes on modelling, sensing and working independently.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow"><b>§</b>Notes</p>
+      <h1>Field notes and short essays.</h1>
+      <p class="lede">Unpolished by design. <a href={href('/rss.xml')}>Subscribe via RSS</a>.</p>
+    </header>
+    <ol class="ledger">
+      {
+        posts.map((post) => (
+          <li>
+            <time class="when" datetime={post.data.pubDate.toISOString()}>{fmtDate(post.data.pubDate)}</time>
+            <div>
+              <h2 style="font-size: var(--step-1)"><a href={href(`/blog/${post.id}/`)} style="color: var(--ink); text-decoration: none">{post.data.title}</a></h2>
+              <p>{post.data.description}</p>
+              <ul class="tags">{post.data.tags.map((t) => <li>{t}</li>)}</ul>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</Base>

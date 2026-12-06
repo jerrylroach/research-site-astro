@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+import { href } from '../lib/url';
+---
+
+<Base title="About" description="Background, research interests and working method of the fictional researcher Wren Halloway.">
+  <div class="wrap">
+    <header class="page-head">
+      <p class="eyebrow"><b>§</b>About</p>
+      <h1>Small models, honest uncertainty.</h1>
+      <p class="lede">An independent researcher in coastal systems, working between field notebooks and a text editor.</p>
+    </header>
+
+    <div class="two-col">
+      <div class="content prose">
+        <p>
+          I study how salt-marsh edges retreat, recover and remember. My training is in dynamical systems; my habits
+          come from years of standing in cold water reading a gauge.
+        </p>
+        <p>
+          Since 2021 I have worked independently, collaborating with community monitoring groups and local councils.
+          I prefer models short enough to read in an afternoon and data open enough to be corrected by someone who
+          knows the shoreline better than I do.
+        </p>
+        <h2>Method</h2>
+        <ul>
+          <li>Begin with the smallest model that could be wrong in an interesting way.</li>
+          <li>Keep a plain-text log of every decision, including the ones I reverse.</li>
+          <li>Show uncertainty as a shape, not a footnote.</li>
+        </ul>
+        <h2>Interests</h2>
+        <p>Hysteresis and memory in ecosystems, low-cost sensing, participatory risk communication, and research methods for small data.</p>
+        <p>
+          See <a href={href('/publications/')}>publications</a> or <a href={href('/projects/')}>current projects</a>.
+        </p>
+      </div>
+
+      <aside class="aside" aria-labelledby="facts">
+        <h2 id="facts">At a glance</h2>
+        <dl class="facts">
+          <dt>Based</dt><dd>{site.location}</dd>
+          <dt>Field</dt><dd>Coastal systems</dd>
+          <dt>Status</dt><dd>Independent</dd>
+          <dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+        </dl>
+        <h2 style="margin-top: var(--s-6)">Education</h2>
+        <ul>
+          <li>PhD, Applied Dynamical Systems, University of Nowhere (fictional), 2019</li>
+          <li>MSc, Environmental Modelling, 2014</li>
+        </ul>
+        <h2 style="margin-top: var(--s-6)">Elsewhere</h2>
+        <ul>
+          {site.elsewhere.map((e) => <li><a href={e.url} rel="noopener">{e.label}</a></li>)}
+        </ul>
+      </aside>
+    </div>
+  </div>
+</Base>
